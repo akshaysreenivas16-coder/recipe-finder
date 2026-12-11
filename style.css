@@ -1,0 +1,284 @@
+:root {
+    --bg: #FEFAE0;
+    --text: #D4A373;
+    --bg-box: #E9EDC9;
+    --bg-box-green: #CCD5AE;
+    --bg-box-Gdark: #355E3B;
+    --border: #FAEDCD;
+    --radius-sm: 10px;
+    --shadow: 0px 8px 10px rgba(212, 163, 115, 0.2);
+    --transtion: 0.3s ease;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+body {
+    background: var(--bg);
+    padding: 40px 20px;
+}
+
+.recipeContainer {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0px 15px;
+    text-align: center;
+}
+
+h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 40px;
+    letter-spacing: -1px;
+}
+
+.searchBox {
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 40px;
+    max-width: 600px;
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow);
+
+}
+
+.searchBox input {
+    flex-grow: 1;
+    padding: 15px 20px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+    outline: none;
+    transition: border var(--transtion);
+}
+
+.searchBox input:focus {
+    border-color: var(--text);
+}
+
+#searchBtn {
+    font-size: 1rem;
+    font-weight: 600;
+    background: var(--text);
+    color: white;
+    padding: 14px 15px;
+    border: none;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    cursor: pointer;
+    transition: filter var(--transtion);
+}
+
+#searchBtn:hover {
+    filter: brightness(1.2);
+}
+
+.randomBtn {
+    padding: 15px 30px;
+    background-color: var(--bg-box);
+    border: 1px solid var(--bg-box-green);
+    border-radius: var(--radius-sm);
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--bg-box-Gdark);
+    cursor: pointer;
+    transition: background var(--transtion), transform var(--transtion), box-shadow var(--transtion);
+}
+
+.randomBtn:hover {
+    background: var(--bg-box-green);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+}
+
+
+/* Grid */
+
+.resultsGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px,1fr));
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.recipeItem img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.recipeItem {
+    background-color: var(--bg-box);
+    border: 1px solid var(--bg-box-green);
+    border-radius: var(--radius-sm);
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    width: 100%;
+    transition: all var(--transtion);
+    overflow: hidden;
+    color: var(--bg-box-Gdark);
+}
+
+.recipeItem:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+}
+
+.recipeItem h3 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    padding: 15px;
+}
+
+/* modal */
+
+.modalContainer {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(1px);
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modalContainer.active {
+    display: flex;
+}
+
+.modalContent {
+    background-color: var(--bg-box);
+    border: 1px solid var(--bg-box-green);
+    max-width: 800px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: var(--shadow);
+    padding: 35px 40px;
+    position: relative;
+    border-radius: 5px;
+    animation: pop 0.3s ease;
+}
+
+@keyframes pop {
+    from{
+        transform: scale(0.95);
+        opactiy: 0;
+    }
+    to{
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+
+.modalContent .closeBtn {
+    position: absolute;
+    background: transparent;
+    right: 10px;
+    top: 10px;
+    border: 2px solid var(--bg-box-green);
+    border-radius: 50%;
+    height: 30px;
+    width: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    color: var(--bg-box-Gdark);
+    transform: rotate(45deg);
+    cursor: pointer;
+    transition: transform var(--transtion), color var(--transtion), background-color var(--transtion);
+}
+
+.modalContent .closeBtn:hover {
+    transform: rotate(135deg);
+    color: white;
+    background-color: var(--bg-box-Gdark);
+    border: 1px solid green;
+}
+
+.contentDetails h2 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--bg-box-Gdark);
+    margin-bottom: 20px;
+}
+
+.contentDetails img {
+    width: 100%;
+    border-radius: 5px;
+}
+
+.contentDetails h3{
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-top: 25px;
+    margin-bottom: 10px; 
+    border-bottom: 1px solid var(--bg-box-Gdark);
+}
+
+.contentDetails ul {
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: 25px;
+}
+
+.contentDetails ul li {
+    padding: 8px 0;
+    border-bottom: 1px dashed gray;
+    font-size: 0.8rem
+}
+
+.contentDetails ul li:last-child {
+    border-bottom: none;
+}
+
+.contentDetails p {
+    line-height: 1.8;
+    font-size: 1rem;
+}
+
+.contentDetails a {
+    color: blue;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.contentDetails a:hover {
+    color: darkblue;
+    text-decoration: underline;
+}
+
+.contentDetails .videoWrapper {
+    margin-top: 15px;
+    margin-bottom: 8px;
+}
+
+.message {
+    margin: 10px auto;
+    padding: 10px;
+    max-width: 600px;
+    font-size: 1rem;
+    border-radius: 8px;
+}
+
+.message.error {
+    color: #dc3545;
+    background-color: #f8d7da;
+    border: 1px solid #f5c6cb;
+}
+
+.message.info,
+.message.loading {
+    color: #17a2b8;
+    background-color: #d1ecf1;
+    border: 1px solid #bee5eb;
+}
